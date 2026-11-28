@@ -61,8 +61,8 @@ Ceyhan → Erzin Ayrımı → Yumurtalık
 
 ## Özellikler
 
-- **Bilingual (TR/EN)** — `?lang=` ile bağlanabilir/paylaşılabilir, seçim
-  `localStorage` ile kalıcı, `<html lang>` aktif dile senkron.
+- **Bilingual (TR/EN)** — Türkçe kök yollarda, İngilizce `/en/...` altında sunucu
+  tarafında üretilir; her dilin kendi URL'si, canonical ve hreflang eşleşmesi vardır.
 - **Proje detay sayfaları** — her projenin `/projeler/[slug]` rotasında
   fizibilite notu, yetki dağılımı, aşamalandırma, öne çıkanlar ve harita
   bağlantıları (14 sayfa, statik üretim).
@@ -76,8 +76,9 @@ Ceyhan → Erzin Ayrımı → Yumurtalık
 
 - **Frontend**: Next.js 16 (App Router) + React 19, TypeScript, Tailwind CSS 4
 - **Harita**: Leaflet.js + React-Leaflet (OpenStreetMap), Leaflet CSS self-hosted
-- **i18n**: Türkçe (ana) + İngilizce, URL + localStorage kalıcılığı
-- **CI**: GitHub Actions (lint + build) her PR'da
+- **i18n**: next-intl `[locale]` yönlendirmesi; Türkçe (ana) kök yollarda,
+  İngilizce `/en/...` altında
+- **CI**: GitHub Actions (lint + test + build) her PR'da ve `main` push'unda
 - **Deploy**: Docker (standalone) + Traefik (Hetzner)
 
 ## Geliştirme
@@ -89,9 +90,42 @@ npm install
 npm run dev
 ```
 
+## Ortam değişkenleri
+
+Depoda `.env` örneği yoktur ve uygulama kodu `process.env` okumaz; yerel
+geliştirme için ek ortam değişkeni gerekmez. Docker imajı aşağıdaki
+değişkenleri `Dockerfile` içinde tanımlar:
+
+| Değişken | Amaç | Varsayılan |
+|---|---|---|
+| `NODE_ENV` | Node çalışma modu | `production` |
+| `PORT` | Next.js sunucu portu | `3000` |
+| `HOSTNAME` | Sunucunun dinlediği arayüz | `0.0.0.0` |
+
+Üretimde `docker-compose.prod.yml`, hosttaki `3007` portunu konteynerdeki
+`3000` portuna eşler.
+
+## Durum ve yol haritası
+
+- 14 proje ve 6 raylı hat / 49 durak, `src/data/projects.ts` ile
+  `src/data/stations.ts` dosyalarından türetilir.
+- Türkçe ve İngilizce içerik, `next-intl` ile `[locale]` rotalarında sunucu
+  tarafında üretilir; İngilizce `/en/...` altında yayımlanır.
+- Her proje için `/projeler/[slug]` detay sayfası `generateStaticParams` ile
+  statik üretilir.
+- `npm test` (Vitest) veri bütünlüğü ve TR/EN çeviri eşliği testlerini çalıştırır;
+  CI `lint` → `test` → `build` adımlarını her pull request ve `main` push'unda
+  çalıştırır.
+- Üretim imajı Docker `standalone` çıktısıyla oluşturulur ve Traefik arkasında
+  çalışır.
+- Açık işler GitHub issue, milestone ve proje panosunda izlenir; bağlantılar
+  `ROADMAP.md` içindedir. `TODO.md`, tamamlanmış P0–P3 backlog'unu kayıt
+  amacıyla korur.
+
 ## Lisans
 
-MIT
+MIT Lisansı altında yayımlanmıştır. Tam metin için [LICENSE](LICENSE)
+dosyasına bakın.
 
 ## İletişim
 
