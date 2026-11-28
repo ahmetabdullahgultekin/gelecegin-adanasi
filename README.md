@@ -61,7 +61,7 @@ Ceyhan → Erzin Ayrımı → Yumurtalık
 
 ## Özellikler
 
-- **Bilingual (TR/EN)** — Türkçe kök yollarda, İngilizce `/en/...` altında sunucu
+- **Bilingual (TR/EN)** - Türkçe kök yollarda, İngilizce `/en/...` altında sunucu
   tarafında üretilir; her dilin kendi URL'si, canonical ve hreflang eşleşmesi vardır.
 - **Proje detay sayfaları** — her projenin `/projeler/[slug]` rotasında
   fizibilite notu, yetki dağılımı, aşamalandırma, öne çıkanlar ve harita
